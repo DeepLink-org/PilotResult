@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "port",
+  "image": {
+    "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/metax-vllm@sha256:326a0ba09611a39b4f342e54fc6dd3f4a8340038ca250ef89c3f12b4acbdadeb",
+    "reference": "tuner-hy41-flash-metax:tf-pr50903",
+    "local_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+    "base_local_id": "sha256:02c5c0f75a150691b600967bcffae26cc19cbf481cc0e226611b23898e7436b5",
+    "platform": "linux/amd64",
+    "source": "cr.metax-tech.com/public-ai-release/maca/vllm-metax:0.30.0-maca.ai3.9.0.1010-torch2.10-py312-ubuntu24.04-amd64",
+    "swr_tag": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/metax-vllm:0.30.0-amd64-02c5c0f75a15",
+    "upstream_registry_digest": "cr.metax-tech.com/public-ai-release/maca/vllm-metax@sha256:326a0ba09611a39b4f342e54fc6dd3f4a8340038ca250ef89c3f12b4acbdadeb",
+    "build_files": [
+      "../Dockerfile",
+      "dependencies.json"
+    ]
+  },
+  "base_image": "cr.metax-tech.com/public-ai-release/maca/vllm-metax:0.30.0-maca.ai3.9.0.1010-torch2.10-py312-ubuntu24.04-amd64",
+  "base_image_local_id": "sha256:02c5c0f75a150691b600967bcffae26cc19cbf481cc0e226611b23898e7436b5",
+  "base_image_registry_digest": "cr.metax-tech.com/public-ai-release/maca/vllm-metax@sha256:326a0ba09611a39b4f342e54fc6dd3f4a8340038ca250ef89c3f12b4acbdadeb",
+  "python": "3.12.11",
+  "framework": "pytorch",
+  "framework_version": "2.10.0+metax3.9.0.8",
+  "torch": "2.10.0+metax3.9.0.8",
+  "vllm": "0.30.0",
+  "maca": "3.9.0.8",
+  "transformers": "5.28.0.dev0",
+  "transformers_source": {
+    "upstream": "https://github.com/huggingface/transformers",
+    "pr": "50903",
+    "commit": "aac86b4686cb8d29465a21ff9fb40c3c08b82098",
+    "archive_url": "https://codeload.github.com/huggingface/transformers/tar.gz/aac86b4686cb8d29465a21ff9fb40c3c08b82098",
+    "archive_sha256": "90ab0e15bb95caf270390e4912ff14a8c419edd0dc20e015e5456796bfa69104",
+    "note": "downloaded by Dockerfile at build time; SHA-256 verified"
+  },
+  "runtime": "PyTorch eager on the vendor-official MetaX MACA/vLLM image with upstream transformers PR #50903 (HYV4 Flash native support) and USE_HUB_KERNELS=NO; vendor vLLM 0.30 does not ship a native hy_v4_flash model.",
+  "model_files": 141,
+  "model_bytes": 440543502173,
+  "reference": "Independent CPU FP32 greedy generation of the full checkpoint (evidence/reference-result.json)"
+}

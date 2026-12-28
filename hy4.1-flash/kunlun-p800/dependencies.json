@@ -1,0 +1,55 @@
+{
+ "image": {
+  "source": "https://github.com/baidu/vLLM-Kunlun",
+  "revision": "2d0d2620ff51347cf06e1acdaccf73607d98b485",
+  "platform": "linux/amd64",
+  "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/kunlun-vllm@sha256:ffd01f77b467a914d48641f2a6e9b7d3a2cc9e772c3a0763a9decf035cad2d10",
+  "local_id": "sha256:571375cb01d77a3beebca6d43eefb4a4d0705d06df9b6f60b0405e96ce6d4fa9"
+ },
+ "framework": "vllm",
+ "framework_version": "0.25.1",
+ "vllm_kunlun": "0.25.1.dev0",
+ "python": "3.10.19",
+ "torch": "2.9.0+cu128",
+ "transformers": "5.27.1 (overlay wheel asset; base image ships 5.5.3)",
+ "safetensors": "0.7.0 (base image)",
+ "device_sdk": "Kunlun XPU-RT 10.2 (Driver 5.0.21.26)",
+ "driver": "Kunlun XPU driver 5.0.21.26",
+ "firmware": "ALL 1.0.2.15.1.48 / PBL 1.0 / SBL 1.48 / PCIe 2.15 / CPLD 1.6",
+ "container_runtime": "runc",
+ "overlay": {
+  "kind": "installed-stack runtime overlay",
+  "files": {
+   "overlay/sitecustomize.py": "e3ba9d5ec73eebe24677bf80f4eb56bbe3f27de6950774f18d8e6456631966e1",
+   "overlay/hy41_register.py": "9cc831feec5a8f4b6c3b6c33a3dd5fe867bcf43b332fe72dfceb0094977749f3",
+   "overlay/hy41_runtime.py": "1c1cc7cb6866c118e38418ac925245eb60614042a94e0899f98a6e26ea164de4",
+   "overlay/hy41_klx_vllm.py": "8ae4d376d02a4de0b3517c53c8f0c5abbc1f472077ff48b8c428ba67815ce92d"
+  },
+  "transformers_asset": {
+   "kind": "patch over PyPI transformers==5.27.1 wheel",
+   "wheel_sha256": "fa82934c056b7cbec8f5db14b2a9ed6ea80ca9e61594f35e434ce208ed5f3ca8",
+   "patch_dir": "transformers-patch/",
+   "patch_files": [
+    "transformers/__init__.py",
+    "transformers/conversion_mapping.py",
+    "transformers/core_model_loading.py",
+    "transformers/dependency_versions_table.py",
+    "transformers/integrations/latent_attention.py",
+    "transformers/modeling_utils.py",
+    "transformers/models/__init__.py",
+    "transformers/models/auto/auto_mappings.py",
+    "transformers/models/auto/modeling_auto.py",
+    "transformers/models/hy_v4_flash/__init__.py",
+    "transformers/models/hy_v4_flash/configuration_hy_v4_flash.py",
+    "transformers/models/hy_v4_flash/modeling_hy_v4_flash.py",
+    "transformers/models/hy_v4_flash/modular_hy_v4_flash.py",
+    "transformers/models/hy_v4_flash/processing_hy_v4_flash.py",
+    "transformers/quantizers/auto.py"
+   ],
+   "builder": "prepare_transformers_asset.py",
+   "built_asset": "overlay/hy41_tf527_transformers.zip.b64 (not stored in git; rebuild with prepare_transformers_asset.py)",
+   "purpose": "Transformers 5.27.1 tree with HY4.1-Flash model/registration/conversion-mapping patches; sitecustomize extracts it into /tmp and prepends it to sys.path, or accepts an unpacked tf527_transformers/ directory"
+  },
+  "purpose": "vLLM-Kunlun HY4.1-Flash runtime compatibility: row-sharded device-resident Engram, expert-sharded LatentMoE, per-layer MLA Attention with sinks and heterogeneous 32/64 heads, per-layer Engram token history, FP8 E4M3 BF16 emulation, Kunlun embedding/RMSNorm compatibility"
+ }
+}

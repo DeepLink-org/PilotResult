@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "run_id": "inference-port-20261224-144201-bda4fe4925ac",
+  "status": "verified_replay",
+  "provenance": "prebuilt_overlay",
+  "agent_qualified": false,
+  "source_commit": null,
+  "target": "CambriconMLU590",
+  "patch_sha256": "5edd921eb2f7cecec4e766b75c7338dbe29dab93af2dcb756e25647f92d4d1c5",
+  "overlay_sha256": "5edd921eb2f7cecec4e766b75c7338dbe29dab93af2dcb756e25647f92d4d1c5",
+  "overlay_files": {
+    "sitecustomize.py": "628a14e2aecddc5fc7d36e4a8ec1133ca063ec239d1191a823edd3b3eccfafdb",
+    "hy4_mlu_patches.py": "aa605c9c14d239d90e23c59b7b4d0d54684935b880097a0978c3c2746781984d",
+    "hy4_service.py": "335e1dd702bcb9a395daf8cb034937bd0bbe7e21f0f56008b9db352d7036a518",
+    "vllm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm/entrypoints/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm/entrypoints/openai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vllm/entrypoints/openai/api_server.py": "f76747e4128c93da55e9bf80ca32f3aadf6df4ec906dbde7755882b000ffc4c3"
+  },
+  "reference_source": "hy41-cpu-torch-fp32",
+  "acceptance": {
+    "model_reference": true,
+    "scope": "model_service"
+  },
+  "review": null,
+  "verification": {
+    "status": "qualified",
+    "stage": "complete",
+    "checks": {
+      "service_health": true,
+      "service_ready": true,
+      "service_models": true,
+      "http_completion": true,
+      "http_sse": true,
+      "reference_agreement": true
+    },
+    "placement": {
+      "scope": "single_host",
+      "hostname": "<host>",
+      "mode": "target",
+      "job_id": "ab717afd2504b716a8b5fad9",
+      "ssh_host": "<ssh-host>",
+      "device_backend": "cambricon",
+      "physical_cards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_id": "sha256:bda93ea823f14562fd223e56df31de6c3763d767d9b63c464f428d70e49600dc",
+      "container_runtime": "runc",
+      "container_cpu_fallback": false,
+      "container_security_policy": {
+        "no_new_privileges": false,
+        "privileged": false
+      },
+      "inputs_sha256": "ec6cc1e28e539b71c7f8ff99cde0d08bc5fd83f788999d6eb8f36fabd4aca4af",
+      "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+      "environment_sha256": "2ec488dd8a3cb7f78edfc13f3fc7dc9f1d724fde76e5aa9727768344bb7d7326",
+      "receipt_sha256": "f3de38ad85a9ece88ea7cd7217062e1ca936dfd92809e9f76b4e699ee41afc00"
+    },
+    "runtime": {
+      "device": "mlu:0",
+      "device_type": "mlu",
+      "torch": "2.6.0+cpu",
+      "python": "3.12.16",
+      "transformers": "5.28.0.dev0",
+      "device_name": "MLU590-M9D"
+    },
+    "target_probe": {
+      "passed": true,
+      "runtime": {
+        "device": "mlu:0",
+        "device_type": "mlu",
+        "torch": "2.6.0+cpu",
+        "python": "3.12.16",
+        "transformers": "5.28.0.dev0",
+        "device_name": "MLU590-M9D"
+      },
+      "checks": {
+        "device_matmul": true,
+        "framework_importable": true
+      },
+      "framework": {
+        "module": "vllm",
+        "version": "unknown"
+      },
+      "adapter": {
+        "framework": "vllm",
+        "device_backend": "cambricon",
+        "device_backends": [
+          "cpu",
+          "cuda",
+          "npu",
+          "ascend",
+          "maca",
+          "metax",
+          "kunlun",
+          "cambricon",
+          "ppu",
+          "biren",
+          "iluvatar"
+        ],
+        "service": true,
+        "sse": true,
+        "device_logits": false
+      },
+      "placement": {
+        "scope": "single_host",
+        "hostname": "<host>",
+        "mode": "probe",
+        "job_id": "6290a000f4d545cb10ac3937",
+        "ssh_host": "<ssh-host>",
+        "device_backend": "cambricon",
+        "physical_cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "image_id": "sha256:bda93ea823f14562fd223e56df31de6c3763d767d9b63c464f428d70e49600dc",
+        "container_runtime": "runc",
+        "container_cpu_fallback": false,
+        "container_security_policy": {
+          "no_new_privileges": false,
+          "privileged": false
+        },
+        "inputs_sha256": "29b66914c4281be8e46da5aefbb8c850de4c914a8b5294a5885a2ce0c28152d8",
+        "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+        "environment_sha256": "9032bb69dfde539e23477488d9202b81ce09563667721736c252f76aa7cdcba8",
+        "receipt_sha256": "94a2c277f051f5fa1685382bb8fdc8c96386dc95c069bef7f19fb1c4b22d1426"
+      },
+      "mode": "probe",
+      "stage": "complete"
+    },
+    "comparison": {
+      "rows": [
+        {
+          "prompt": "What is the capital of France? Reply with only the city name.",
+          "reference_tokens": [
+            65431,
+            120025
+          ],
+          "target_tokens": [
+            65431
+          ],
+          "reference_top5": [
+            802,
+            15641,
+            25978,
+            37522,
+            65431
+          ],
+          "target_top5": [
+            4349,
+            15641,
+            25978,
+            37522,
+            65431
+          ],
+          "top5_overlap": 4,
+          "common_prefix": 1,
+          "passed": true,
+          "near_tie": null,
+          "text": "Paris"
+        },
+        {
+          "prompt": "What is the largest planet in our solar system? Reply with only the planet name.",
+          "reference_tokens": [
+            41,
+            43453,
+            120025
+          ],
+          "target_tokens": [
+            41,
+            43453
+          ],
+          "reference_top5": [
+            41,
+            73,
+            802,
+            34972,
+            63260
+          ],
+          "target_top5": [
+            41,
+            73,
+            34972,
+            63260,
+            118635
+          ],
+          "top5_overlap": 4,
+          "common_prefix": 2,
+          "passed": true,
+          "near_tie": null,
+          "text": "Jupiter"
+        }
+      ],
+      "passed": true
+    },
+    "operator_outcomes": [],
+    "acceptance": {
+      "model_reference": true,
+      "scope": "model_service"
+    },
+    "candidate_id": 1,
+    "overlay_sha256": "5edd921eb2f7cecec4e766b75c7338dbe29dab93af2dcb756e25647f92d4d1c5"
+  },
+  "reason": null,
+  "stop_reason": null,
+  "target_handoff": {
+    "node": "verify",
+    "attempt": 1
+  }
+}

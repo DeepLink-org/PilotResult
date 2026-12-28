@@ -1,0 +1,10 @@
+# Generated / downloaded assets (not stored in this repository)
+kunlun-p800/overlay/hy41_tf527_transformers.zip.b64
+biren-br106m/build/w310/
+metax-c500/transformers-pr50903-src.b64
+metax-c500/install_transformers.py
+ppu-zw810e/transformers-pr50903.tar.b64
+
+# Python caches
+__pycache__/
+*.pyc

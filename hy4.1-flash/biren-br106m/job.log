@@ -1,0 +1,36 @@
+Container image Copyright©2020-2025 Shanghai Biren Technology Co., Ltd. All rights reserved.
+
+Notice: For uniform distribution in the container only, please read the header file or readme file in the corresponding package
+carefully for the copyright notice, disclaimer, related license notices and license files of each feature module.
+
+[WARNING]: The BIREN Driver was not detected.  GPU functionality will not be available.
+
+[INFO] BIREN software environment variables have been set successfully!
+[94mYou can use command 'brsw' to show current enabled Biren software.[0m
+[INFO] BIREN software environment variables have been set successfully!
+[94mYou can use command 'brsw' to show current enabled Biren software.[0m
+INFO 12-25 11:58:28 [__init__.py:43] Available plugins for group vllm.platform_plugins:
+INFO 12-25 11:58:28 [__init__.py:45] - biren -> vllm_br:register
+INFO 12-25 11:58:28 [__init__.py:48] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[W1225 11:58:29.842284948 GeneratorForPrivateuseone.cpp:17] Warning: REGISTER_GENERATOR_PRIVATEUSE1 is deprecated.       Please derive PrivateUse1HooksInterface to implememt getNewGenerator instead. (function _GeneratorRegister)
+/usr/local/lib/python3.10/dist-packages/torch_br/contrib/transfer_to_supa.py:62: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.supa and torch.nn.Module.supa now..
+    The torch.cuda.DoubleTensor is replaced with torch.supa.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to sccl now..
+    The activities torch.profiler.ProfilerActivity.CUDA in torch.profiler.profile set to
+        torch.profiler.ProfilerActivity.SUPA now ..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.supa.* and torch.supa.amp.* now..
+    The torch.jit.script does not work with transfer_to_supa now..
+    The device parameters have been replaced with supa.
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+INFO 12-25 11:58:29 [__init__.py:212] Platform plugin biren is activated
+ERROR 12-25 11:58:30 [config.py:32] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+ERROR 12-25 11:58:30 [gpt_oss_triton_kernels_moe.py:34] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'
+[transformers] Reading global config value for per-layer attribute `num_attention_heads` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+[transformers] Reading global config value for per-layer attribute `num_key_value_heads` on a heterogeneous config. Only do this if the caller can safely handle heterogeneous configs; code that assumes a homogeneous model may use the global value incorrectly.
+[hy41-overlay] registered HYV4Flash vLLM model
+{"mode": "target", "status": "qualified", "checks": {"service_health": true, "service_ready": true, "service_models": true, "http_completion": true, "http_sse": true, "reference_agreement": true}}
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

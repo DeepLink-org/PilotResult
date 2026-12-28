@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "image": {
+  "local_id": "sha256:bda93ea823f14562fd223e56df31de6c3763d767d9b63c464f428d70e49600dc",
+  "reference": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/cambricon-pytorch@sha256:ddf2c9396b5e697c0151e6918a0f04fbdf7f3f4bf3a759978cb7b59fe623aeea",
+  "platform": "linux/amd64",
+  "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/cambricon-pytorch@sha256:ddf2c9396b5e697c0151e6918a0f04fbdf7f3f4bf3a759978cb7b59fe623aeea",
+  "base_local_id": "sha256:698e476bc5d010f381b6c757c8f72161142b0c293b1fb18c9782eab206635ece",
+  "build_files": [
+   "Dockerfile",
+   "image/transformers-pr50903/README.md"
+  ]
+ },
+ "base_image": {
+  "reference": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/cambricon-pytorch@sha256:ddf2c9396b5e697c0151e6918a0f04fbdf7f3f4bf3a759978cb7b59fe623aeea",
+  "local_id": "sha256:698e476bc5d010f381b6c757c8f72161142b0c293b1fb18c9782eab206635ece",
+  "source": "Cambricon official vendor PyTorch SDK image (SWR tuner-ref mirror)"
+ },
+ "runtime": {
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "torch_mlu": "1.26.1-torch2.6.0",
+  "transformers": "5.28.0.dev0",
+  "transformers_source": "huggingface/transformers PR #50903 head aac86b4686cb8d29465a21ff9fb40c3c08b82098",
+  "huggingface_hub": "2.6.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "kernels": "0.19.1",
+  "pandas": "2.2.3",
+  "dtype": "bfloat16"
+ },
+ "image_changes": [
+  "SWR vendor base cambricon-pytorch (local_id 698e476b...) plus standalone CPython 3.12.16, torch 2.6.0+cpu, torch_mlu 1.26.1 built from /torch/src/torch_mlu, transformers PR #50903 source (5.28.0.dev0) and pinned runtime dependencies",
+  "archive overlay: sitecustomize.py, hy4_mlu_patches.py, hy4_service.py and a minimal vllm.entrypoints.openai.api_server shim mounted at /overlay via PYTHONPATH",
+  "no vLLM wheel is installed in the image; the overlay implements the OpenAI-compatible HTTP subset on top of PyTorch eager execution across 8 MLU cards"
+ ]
+}

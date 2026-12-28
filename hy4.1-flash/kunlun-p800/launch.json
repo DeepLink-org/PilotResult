@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "framework": "vllm",
+ "mode": "service",
+ "image": {
+  "source": "https://github.com/baidu/vLLM-Kunlun",
+  "revision": "2d0d2620ff51347cf06e1acdaccf73607d98b485",
+  "platform": "linux/amd64",
+  "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/kunlun-vllm@sha256:ffd01f77b467a914d48641f2a6e9b7d3a2cc9e772c3a0763a9decf035cad2d10",
+  "local_id": "sha256:571375cb01d77a3beebca6d43eefb4a4d0705d06df9b6f60b0405e96ce6d4fa9"
+ },
+ "model_path": "<model-dir>",
+ "device_backend": "kunlun",
+ "container_runtime": "runc",
+ "visible_devices": "0,1,2,3,4,5,6,7",
+ "device_options": [
+  "--device",
+  "/dev/xpuctrl",
+  "--device",
+  "/dev/xpu0",
+  "--device",
+  "/dev/xpu1",
+  "--device",
+  "/dev/xpu2",
+  "--device",
+  "/dev/xpu3",
+  "--device",
+  "/dev/xpu4",
+  "--device",
+  "/dev/xpu5",
+  "--device",
+  "/dev/xpu6",
+  "--device",
+  "/dev/xpu7"
+ ],
+ "mounts": [
+  {
+   "source": "<model-dir>",
+   "target": "/model",
+   "read_only": true
+  },
+  {
+   "source": "overlay",
+   "target": "/overlay",
+   "read_only": true
+  }
+ ],
+ "overlay": {
+  "files": [
+   "sitecustomize.py",
+   "hy41_register.py",
+   "hy41_runtime.py",
+   "hy41_klx_vllm.py"
+  ],
+  "asset": "generate via prepare_transformers_asset.py -> overlay/hy41_tf527_transformers.zip.b64 (not stored; sitecustomize also accepts /overlay/tf527_transformers/ directory)"
+ },
+ "environment": {
+  "PYTHONPATH": "/overlay",
+  "HF_HUB_OFFLINE": "1",
+  "TRANSFORMERS_OFFLINE": "1",
+  "HF_HOME": "/tmp/hf",
+  "TOKENIZERS_PARALLELISM": "false",
+  "VLLM_CACHE_ROOT": "/tmp/vllm",
+  "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor",
+  "OMP_NUM_THREADS": "12",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "VLLM_USE_V2_MODEL_RUNNER": "0",
+  "USE_HUB_KERNELS": "NO"
+ },
+ "execution": {
+  "parallel": {
+   "tp": 8
+  },
+  "cpu_offload": false
+ },
+ "service": {
+  "port": 25196,
+  "python": "/opt/vllm_kunlun/bin/python",
+  "command": [
+   "/opt/vllm_kunlun/bin/python",
+   "-m",
+   "vllm.entrypoints.openai.api_server",
+   "--model",
+   "/model",
+   "--served-model-name",
+   "hy41-flash",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "25196",
+   "--dtype",
+   "bfloat16",
+   "--max-model-len",
+   "4096",
+   "--tensor-parallel-size",
+   "8",
+   "--model-impl",
+   "transformers",
+   "--language-model-only",
+   "--trust-remote-code",
+   "--enforce-eager",
+   "--gpu-memory-utilization",
+   "0.90",
+   "--max-num-seqs",
+   "1",
+   "--max-num-batched-tokens",
+   "2048",
+   "--no-enable-prefix-caching"
+  ]
+ }
+}

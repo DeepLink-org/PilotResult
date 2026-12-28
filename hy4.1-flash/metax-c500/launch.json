@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "framework": "vllm",
+  "mode": "service",
+  "device_backend": "metax",
+  "chip": "MetaXC500",
+  "nodes": 1,
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "image": {
+    "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/metax-vllm@sha256:326a0ba09611a39b4f342e54fc6dd3f4a8340038ca250ef89c3f12b4acbdadeb",
+    "reference": "tuner-hy41-flash-metax:tf-pr50903",
+    "local_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+    "base_local_id": "sha256:02c5c0f75a150691b600967bcffae26cc19cbf481cc0e226611b23898e7436b5",
+    "platform": "linux/amd64",
+    "source": "cr.metax-tech.com/public-ai-release/maca/vllm-metax:0.30.0-maca.ai3.9.0.1010-torch2.10-py312-ubuntu24.04-amd64",
+    "swr_tag": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/metax-vllm:0.30.0-amd64-02c5c0f75a15",
+    "upstream_registry_digest": "cr.metax-tech.com/public-ai-release/maca/vllm-metax@sha256:326a0ba09611a39b4f342e54fc6dd3f4a8340038ca250ef89c3f12b4acbdadeb",
+    "build_files": [
+      "Dockerfile",
+      "dependencies.json"
+    ]
+  },
+  "device": {
+    "model_path": "<absolute-model-dir>",
+    "container_runtime": "runc",
+    "container_python": "/opt/conda/bin/python",
+    "device_backend": "metax",
+    "image": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+    "cards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "model_path": "<absolute-model-dir>",
+  "mounts": [
+    {
+      "source": "<absolute-model-dir>",
+      "target": "/model",
+      "read_only": true
+    },
+    {
+      "source": "overlay",
+      "target": "/overlay",
+      "read_only": true
+    }
+  ],
+  "device_options": [
+    "--device",
+    "/dev/dri",
+    "--device",
+    "/dev/mxcd"
+  ],
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "environment": {
+    "PYTHONPATH": "/overlay",
+    "USE_HUB_KERNELS": "NO",
+    "HF_HOME": "/tmp/hf",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_CACHE_ROOT": "/tmp/vllm",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor",
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "execution": {
+    "framework": "vllm",
+    "mode": "service",
+    "precision": "bf16",
+    "parallel": {
+      "tp": 8,
+      "pp": 1,
+      "dp": 1,
+      "ep": 1
+    },
+    "device": "cuda:0..7"
+  },
+  "service": {
+    "python": "/opt/conda/bin/python",
+    "port": 24690,
+    "served_model_name": "hy41-flash",
+    "completion_tokens": 8,
+    "command": [
+      "/opt/conda/bin/python",
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "hy41-flash",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "24690",
+      "--trust-remote-code",
+      "--dtype",
+      "bfloat16",
+      "--enforce-eager",
+      "--max-model-len",
+      "128",
+      "--tensor-parallel-size",
+      "8",
+      "--model-impl",
+      "transformers",
+      "--attention-backend",
+      "TRITON_ATTN",
+      "--distributed-executor-backend",
+      "mp",
+      "--gpu-memory-utilization",
+      "0.9",
+      "--no-enable-prefix-caching",
+      "--max-num-batched-tokens",
+      "128",
+      "--max-num-seqs",
+      "1"
+    ]
+  },
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".",
+    "tag": "tuner-hy41-flash-metax:tf-pr50903"
+  },
+  "notes": [
+    "Hy4.1-Flash full BF16 (132 shards, 42 text layers + 27-layer vision tower, 141 files) on 8x MetaX C500 via vLLM 0.30 Transformers modeling backend (TransformersMoEForCausalLM) with upstream transformers PR #50903; full HYV4FlashModel is loaded without --language-model-only.",
+    "All model computation (embedding, attention with sinks, Engram PLE hashing/lookup/dequantization, LatentMoE routed/shared experts, LM head and greedy/logprob selection) runs on the MetaX C500 cards; the overlay shards Engram tables and routed experts across TP=8 and does all collectives on device. The 27-layer vision tower (441 vit tensors) is loaded and resident on the same cards (53.1 GiB/GPU total) but text prompts do not execute vision forward; image/video inputs are not validated.",
+    "No CPU fallback/offload/host compute is enabled; USE_HUB_KERNELS=NO disables hub kernel overrides and VLLM_MLA_DISABLE=1 selects the full attention path with TRITON_ATTN.",
+    "Acceptance: OpenAI service health/models/plain completion/SSE plus greedy output and first-step top-5 agreement with the frozen CPU FP32 chat-template reference (Paris/Jupiter)."
+  ]
+}

@@ -1,0 +1,237 @@
+{
+ "schema_version": 1,
+ "run_id": "inference-port-20261224-151528-e16c571041f6",
+ "status": "verified_replay",
+ "provenance": "prebuilt_overlay",
+ "agent_qualified": false,
+ "source_commit": null,
+ "target": "KunlunP800",
+ "patch_sha256": "79ba9b740923b037ef9f8fc28cd934cb7e4b6e25e1ab3b131ff9a834e16c2589",
+ "overlay_sha256": "79ba9b740923b037ef9f8fc28cd934cb7e4b6e25e1ab3b131ff9a834e16c2589",
+ "overlay_files": {
+  "sitecustomize.py": "e3ba9d5ec73eebe24677bf80f4eb56bbe3f27de6950774f18d8e6456631966e1",
+  "hy41_register.py": "9cc831feec5a8f4b6c3b6c33a3dd5fe867bcf43b332fe72dfceb0094977749f3",
+  "hy41_runtime.py": "1c1cc7cb6866c118e38418ac925245eb60614042a94e0899f98a6e26ea164de4",
+  "hy41_klx_vllm.py": "8ae4d376d02a4de0b3517c53c8f0c5abbc1f472077ff48b8c428ba67815ce92d"
+ },
+ "reference_source": "cpu-fp32",
+ "acceptance": {
+  "model_reference": true,
+  "scope": "model_service"
+ },
+ "review": null,
+ "verification": {
+  "status": "qualified",
+  "stage": "complete",
+  "checks": {
+   "service_health": true,
+   "service_ready": true,
+   "service_models": true,
+   "http_completion": true,
+   "http_sse": true,
+   "reference_agreement": true
+  },
+  "placement": {
+   "scope": "single_host",
+   "hostname": "<host>",
+   "mode": "target",
+   "job_id": "e5956ce8d8cb598b136d92c7",
+   "ssh_host": "<ssh-host>",
+   "device_backend": "kunlun",
+   "physical_cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "image_id": "sha256:571375cb01d77a3beebca6d43eefb4a4d0705d06df9b6f60b0405e96ce6d4fa9",
+   "container_runtime": "runc",
+   "container_cpu_fallback": false,
+   "container_security_policy": {
+    "no_new_privileges": true,
+    "privileged": false
+   },
+   "inputs_sha256": "04f717a7d5e7428bfeac3f5bc60f8932d644ed883a85f3909aa2b393b64da36e",
+   "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+   "environment_sha256": "1aa2dbb8416d96cf5a25656db2e3e763a3839cf7cf11a040680b565ca2477efb",
+   "receipt_sha256": "d4c19ebea05038e9f013d884a8097f2fd628c388c1a23af09e1b89d0c7083736"
+  },
+  "runtime": {
+   "device": "cuda:0",
+   "device_type": "cuda",
+   "torch": "2.9.0+cu128",
+   "python": "3.10.19",
+   "transformers": "5.5.3",
+   "device_name": "GPU"
+  },
+  "target_probe": {
+   "passed": true,
+   "runtime": {
+    "device": "cuda:0",
+    "device_type": "cuda",
+    "torch": "2.9.0+cu128",
+    "python": "3.10.19",
+    "transformers": "5.5.3",
+    "device_name": "GPU"
+   },
+   "checks": {
+    "device_matmul": true,
+    "framework_importable": true
+   },
+   "framework": {
+    "module": "vllm",
+    "version": "0.25.1"
+   },
+   "adapter": {
+    "framework": "vllm",
+    "device_backend": "kunlun",
+    "device_backends": [
+     "cpu",
+     "cuda",
+     "npu",
+     "ascend",
+     "maca",
+     "metax",
+     "kunlun",
+     "cambricon",
+     "ppu",
+     "biren",
+     "iluvatar"
+    ],
+    "service": true,
+    "sse": true,
+    "device_logits": false
+   },
+   "placement": {
+    "scope": "single_host",
+    "hostname": "<host>",
+    "mode": "probe",
+    "job_id": "ed6b669705c66b0b760da825",
+    "ssh_host": "<ssh-host>",
+    "device_backend": "kunlun",
+    "physical_cards": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "image_id": "sha256:571375cb01d77a3beebca6d43eefb4a4d0705d06df9b6f60b0405e96ce6d4fa9",
+    "container_runtime": "runc",
+    "container_cpu_fallback": false,
+    "container_security_policy": {
+     "no_new_privileges": true,
+     "privileged": false
+    },
+    "inputs_sha256": "bcbf6c42fffad4914566fd014b451c3f4383d304ac458ece7eef143581f88d55",
+    "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+    "environment_sha256": "52d7de6e65623d116c8f1a2a5fadce2b9d0315a1e921bd4a7e589fd00e3d355f",
+    "receipt_sha256": "777bf2b430722de607196ba266abeb51c4423606bf5c91a649a6f7f09d1d13ba"
+   },
+   "mode": "probe",
+   "stage": "complete"
+  },
+  "comparison": {
+   "rows": [
+    {
+     "prompt": "<｜hy_start:opensource｜>system<｜hy_middle:opensource｜><｜reasoning_mode:opensource｜>reasoning_effort:no_think<｜hy_end:opensource｜><｜hy_start:opensource｜>user<｜hy_middle:opensource｜>What is the capital of France?<｜hy_end:opensource｜><｜hy_start:opensource｜>assistant<｜hy_middle:opensource｜><think:opensource></think:opensource>",
+     "reference_tokens": [
+      802,
+      8778,
+      299,
+      12749
+     ],
+     "target_tokens": [
+      802,
+      8778,
+      299,
+      12749,
+      341,
+      1574,
+      65431,
+      478
+     ],
+     "reference_top5": [
+      40,
+      802,
+      8252,
+      57534,
+      65431
+     ],
+     "target_top5": [
+      40,
+      802,
+      3061,
+      57534,
+      65431
+     ],
+     "top5_overlap": 4,
+     "common_prefix": 4,
+     "passed": true,
+     "near_tie": null,
+     "text": "The capital of France is **Paris**"
+    },
+    {
+     "prompt": "<｜hy_start:opensource｜>system<｜hy_middle:opensource｜><｜reasoning_mode:opensource｜>reasoning_effort:no_think<｜hy_end:opensource｜><｜hy_start:opensource｜>user<｜hy_middle:opensource｜>What is the largest planet in our solar system?<｜hy_end:opensource｜><｜hy_start:opensource｜>assistant<｜hy_middle:opensource｜><think:opensource></think:opensource>",
+     "reference_tokens": [
+      802,
+      12150,
+      18306,
+      297
+     ],
+     "target_tokens": [
+      802,
+      12150,
+      18306,
+      297,
+      1525,
+      15168,
+      1337,
+      341
+     ],
+     "reference_top5": [
+      41,
+      802,
+      3061,
+      8252,
+      63260
+     ],
+     "target_top5": [
+      41,
+      499,
+      802,
+      3061,
+      8252
+     ],
+     "top5_overlap": 4,
+     "common_prefix": 4,
+     "passed": true,
+     "near_tie": null,
+     "text": "The largest planet in our solar system is"
+    }
+   ],
+   "passed": true
+  },
+  "operator_outcomes": [],
+  "acceptance": {
+   "model_reference": true,
+   "scope": "model_service"
+  },
+  "candidate_id": 1,
+  "overlay_sha256": "79ba9b740923b037ef9f8fc28cd934cb7e4b6e25e1ab3b131ff9a834e16c2589"
+ },
+ "reason": null,
+ "stop_reason": null,
+ "target_handoff": {
+  "node": "verify",
+  "attempt": 1
+ },
+ "overlay_sha256_note": "original run hash; overlay/sitecustomize.py was edited post-run to accept a regenerated transformers asset (see README)"
+}

@@ -1,0 +1,77 @@
+{
+  "adapter": "vllm",
+  "framework": "vllm",
+  "device_backend": "biren",
+  "schema_version": 2,
+  "chip": "BirenBR106M",
+  "precision": "bfloat16",
+  "model": "tencent/Hy4.1-flash (full BF16, 42 layers, 512 routed experts, 132 shards, 440.53 GB; single-host 8-card run with user-authorized non-Engram routed-expert host offload and frozen native Engram CPU offload; overlay-r9 KV cache decode reset fix)",
+  "model_files": [
+    "LICENSE",
+    "README.md",
+    "chat_template.jinja",
+    "config.json",
+    "configuration.json",
+    "generation_config.json",
+    "model.safetensors.index.json",
+    "processor_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "acceptance": {
+    "model_reference": true,
+    "service_only": false
+  },
+  "reference_source": "cpu",
+  "service": {
+    "port": 24790,
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "tensor_parallel_size": 8,
+    "served_model_name": "hy4.1-flash",
+    "reference_tokens": 4,
+    "ready_timeout": 7200,
+    "request_timeout": 1800,
+    "extra_args": [
+      "--gpu-memory-utilization",
+      "0.90",
+      "--max-num-seqs",
+      "1",
+      "--engram-config",
+      "{\"cpu_offload\":true}",
+      "--max-num-batched-tokens",
+      "512"
+    ]
+  },
+  "references": [
+    "tencent/Hy4.1-flash checkpoint <model-dir> on 8x BR106M"
+  ],
+  "overlay_paths": [
+    "hy41_flash_config.py",
+    "hy41_flash_model.py",
+    "hy41_flash_processing.py",
+    "hy41_latent.py",
+    "hy41_vllm.py",
+    "sitecustomize.py"
+  ],
+  "overlay_entry": "sitecustomize",
+  "overlay_root": "",
+  "reference": ".tuner/port-inference-tasks/hy4-1-flash-biren/reference-frozen-r4.json",
+  "device_cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "torch_runtime": {
+    "device": "supa:0",
+    "required_imports": [
+      "torch_br"
+    ],
+    "optional_imports": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "image": {
+  "reference": "ppu-hy41-vllm034-final:latest",
+  "digest": "sha256:25ab154f627041370f7eff25702a33092f61ef2f796d0267d587509698e6fe0f",
+  "build": "Dockerfile",
+  "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/ppu-llm@sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+  "base_reference": "egslingjun-registry.cn-wulanchabu.cr.aliyuncs.com/egslingjun-tmp/sglang@sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+  "base_digest": "sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+  "base_image_id": "sha256:d4cf058ba671b1e51e5cf7e56a5219c486b7ddd739c10c81b8c2c13956ea61d1",
+  "swr_tag": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/ppu-llm:sail-qwen4-35b-a3b-ppu2.2.1-amd64-d4cf058ba671"
+ },
+ "framework": "vllm",
+ "framework_version": "0.34.0+v0.1.0.ppu2.2.1",
+ "vllm_sail": "0.34.0+ppu2.2.1",
+ "python": "3.12.3",
+ "torch": "2.13.0+v0.2.0.ppu2.2.1",
+ "transformers": "5.28.0.dev0",
+ "transformers_source": "https://github.com/huggingface/transformers/archive/aac86b4686cb8d29465a21ff9fb40c3c08b82098.tar.gz (PR #50903)",
+ "transformers_source_sha256": "90ab0e15bb95caf270390e4912ff14a8c419edd0dc20e015e5456796bfa69104",
+ "tokenizers": "0.23.3",
+ "huggingface_hub": "2.8.0",
+ "kernels": "0.19.1",
+ "triton": "3.7.1+v0.1.0.ppu2.2.0",
+ "flash_mla": "2.1.0+v1.1.0.ppu2.2.1",
+ "flash_attn": "2.8.2+v1.0.0.ppu2.2.1",
+ "flashinfer_python": "0.6.18+v0.2.0.ppu2.2.0",
+ "deep_gemm": "1.1.0+v1.1.0.ppu2.2.1",
+ "deep_select": "1.0.1+v1.0.1.ppu2.2.1",
+ "fastsafetensors": "0.5.0",
+ "tokenspeed_mla": "0.1.2",
+ "jinja2": "3.1.6",
+ "numpy": "1.26.0",
+ "safetensors": "0.8.0",
+ "device_sdk": "PPU SDK 2.2.1-184ee6",
+ "driver": "PPU-SMI 1.13 / Driver Version 1.4.0-5d1e31 (HGGC Version 13.3)",
+ "firmware": "VBIOS 1.6.6-a35155",
+ "container_runtime": "runc",
+ "overlay": {
+  "kind": "installed-stack overlay",
+  "files": [
+   "overlay/vllm"
+  ],
+  "purpose": "69-file vLLM 0.34 overlay for Hy4.1-Flash (HYV4Flash model, registration, multimodal processor/renderer/tokenizer, upstream backports, PPU iHC/attention/IndexPool/E4M3 compatibility). Installed over site-packages/vllm by Dockerfile."
+ },
+ "transformers_source_note": "downloaded by Dockerfile from GitHub at build time; SHA-256 90ab0e15... verified in Dockerfile"
+}

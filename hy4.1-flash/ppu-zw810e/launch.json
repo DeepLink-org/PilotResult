@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "framework": "vllm",
+  "mode": "service",
+  "image": {
+    "reference": "ppu-hy41-vllm034-final:latest",
+    "digest": "sha256:25ab154f627041370f7eff25702a33092f61ef2f796d0267d587509698e6fe0f",
+    "base_ref": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/ppu-llm@sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+    "base_reference": "egslingjun-registry.cn-wulanchabu.cr.aliyuncs.com/egslingjun-tmp/sglang@sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+    "base_digest": "sha256:c152a364848383beb297702d9a47fb01849f5f20abaa407372ad9e3ce6d4d39b",
+    "base_image_id": "sha256:d4cf058ba671b1e51e5cf7e56a5219c486b7ddd739c10c81b8c2c13956ea61d1",
+    "swr_tag": "swr.cn-north-1.myhuaweicloud.com/tuner-ref/ppu-llm:sail-qwen4-35b-a3b-ppu2.2.1-amd64-d4cf058ba671",
+    "build": "Dockerfile: vendor official PPU SDK 2.2.1 base via digest-pinned SWR mirror + vLLM 0.34.0 PPU + vllm_sail 0.34.0 PPU plugin + transformers PR #50903 + overlay/vllm"
+  },
+  "model_path": "<model-dir>",
+  "device_backend": "ppu",
+  "container_runtime": "runc",
+  "mounts": [
+    {
+      "source": "<model-dir>",
+      "target": "/model",
+      "read_only": true
+    }
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "12",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "RAYON_NUM_THREADS": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HOME": "/tmp/hf",
+    "XDG_CACHE_HOME": "/tmp/.cache",
+    "GLOO_SOCKET_IFNAME": "lo",
+    "TP_SOCKET_IFNAME": "lo",
+    "VLLM_HOST_IP": "127.0.0.1",
+    "MASTER_ADDR": "127.0.0.1",
+    "TRITON_CACHE_DIR": "/tmp/triton_cache",
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor",
+    "TORCH_EXTENSIONS_DIR": "/tmp/torch_ext",
+    "VLLM_CACHE_ROOT": "/tmp/vllm"
+  },
+  "execution": {
+    "parallel": {
+      "tp": 8
+    }
+  },
+  "service": {
+    "port": 24960,
+    "python": "/usr/local/bin/python3",
+    "command": [
+      "/usr/local/bin/python3",
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "hy41-flash",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "24960",
+      "--trust-remote-code",
+      "--dtype",
+      "bfloat16",
+      "--enforce-eager",
+      "--max-model-len",
+      "4096",
+      "--tensor-parallel-size",
+      "8",
+      "--max-num-batched-tokens",
+      "512",
+      "--gpu-memory-utilization",
+      "0.90",
+      "--no-enable-prefix-caching",
+      "--engram-config",
+      "{\"cpu_offload\":true}"
+    ]
+  }
+}

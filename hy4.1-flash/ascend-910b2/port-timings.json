@@ -1,0 +1,13 @@
+{
+  "job_id": "e154da4e1dc91d26c3f746b5",
+  "durations_seconds": {
+    "preflight": 0.1681879609823227,
+    "model_hash": 212.4019932190422,
+    "lease_wait": 51.2235751550179,
+    "lease_setup": 4.40601648890879,
+    "container": 400.8879459530581,
+    "postflight": 0.01827984000556171
+  },
+  "unfinished_seconds": 0.00011927203740924597,
+  "total_seconds": 669.1061178890523
+}

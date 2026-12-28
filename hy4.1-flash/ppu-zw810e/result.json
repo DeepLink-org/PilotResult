@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "run_id": "inference-port-20261224-151212-ba21ed16ca48",
+  "status": "qualified",
+  "provenance": "installed_stack",
+  "agent_qualified": false,
+  "source_commit": null,
+  "target": "PPU-ZW810E",
+  "patch_sha256": null,
+  "overlay_sha256": null,
+  "overlay_files": null,
+  "reference_source": "cpu",
+  "acceptance": {
+    "model_reference": true,
+    "scope": "model_service"
+  },
+  "review": null,
+  "verification": {
+    "status": "qualified",
+    "stage": "complete",
+    "checks": {
+      "service_health": true,
+      "service_ready": true,
+      "service_models": true,
+      "http_completion": true,
+      "http_sse": true,
+      "reference_agreement": true
+    },
+    "placement": {
+      "scope": "single_host",
+      "hostname": "<host>",
+      "mode": "target",
+      "job_id": "ab263df80d3a5ba902556892",
+      "ssh_host": "<ssh-host>",
+      "device_backend": "ppu",
+      "physical_cards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_id": "sha256:25ab154f627041370f7eff25702a33092f61ef2f796d0267d587509698e6fe0f",
+      "container_runtime": "runc",
+      "container_cpu_fallback": false,
+      "container_security_policy": {
+        "no_new_privileges": true,
+        "privileged": false
+      },
+      "inputs_sha256": "66b719405dc5da1d277b9bb229101321740817d638ac99dad9add33c1aaf317e",
+      "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+      "environment_sha256": "dfa5d1ebd13a9c9ae2235a74350b41e6e3cdce8384a472b6049c3c4b91904fb6",
+      "receipt_sha256": "3cf0f873b1b68e0cb5ddde40a3672761833d3e3c9223c7a165968ed48fc0acb1"
+    },
+    "runtime": {
+      "device": "cuda:0",
+      "device_type": "cuda",
+      "torch": "2.13.0",
+      "python": "3.12.3",
+      "transformers": "5.28.0.dev0",
+      "device_name": "PPU-ZW810E"
+    },
+    "target_probe": {
+      "passed": true,
+      "runtime": {
+        "device": "cuda:0",
+        "device_type": "cuda",
+        "torch": "2.13.0",
+        "python": "3.12.3",
+        "transformers": "5.28.0.dev0",
+        "device_name": "PPU-ZW810E"
+      },
+      "checks": {
+        "device_matmul": true,
+        "framework_importable": true
+      },
+      "framework": {
+        "module": "vllm",
+        "version": "0.34.1.dev0+g62d4bc3c7e33b1b6c906e233e6af2d3506c482ca.d20261205"
+      },
+      "adapter": {
+        "framework": "vllm",
+        "device_backend": "ppu",
+        "device_backends": [
+          "cpu",
+          "cuda",
+          "npu",
+          "ascend",
+          "maca",
+          "metax",
+          "kunlun",
+          "cambricon",
+          "ppu",
+          "biren",
+          "iluvatar"
+        ],
+        "service": true,
+        "sse": true,
+        "device_logits": false
+      },
+      "placement": {
+        "scope": "single_host",
+        "hostname": "<host>",
+        "mode": "probe",
+        "job_id": "92b959e9ccf25157cd47255a",
+        "ssh_host": "<ssh-host>",
+        "device_backend": "ppu",
+        "physical_cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "image_id": "sha256:25ab154f627041370f7eff25702a33092f61ef2f796d0267d587509698e6fe0f",
+        "container_runtime": "runc",
+        "container_cpu_fallback": false,
+        "container_security_policy": {
+          "no_new_privileges": true,
+          "privileged": false
+        },
+        "inputs_sha256": "20ebce35b2d00a05478af31e4fa6dfb65135199ecc6c03dca3d051d6997b82ee",
+        "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+        "environment_sha256": "05a1d3eb33d915fb9882747839f865d848cdc39082f3881e261abf88a1d73303",
+        "receipt_sha256": "2f730f717d9686d92c862b4c4fb1f7342a4cac3f6913317def81c734d868bc20"
+      },
+      "mode": "probe",
+      "stage": "complete"
+    },
+    "comparison": {
+      "rows": [
+        {
+          "prompt": "Q: The capital of France is",
+          "reference_tokens": [
+            15641,
+            11,
+            303,
+            269,
+            8778,
+            299,
+            13577,
+            341
+          ],
+          "target_tokens": [
+            15641,
+            11,
+            303,
+            269,
+            8778,
+            299,
+            13577,
+            341
+          ],
+          "reference_top5": [
+            30,
+            198,
+            1605,
+            2472,
+            15641
+          ],
+          "target_top5": [
+            30,
+            198,
+            1605,
+            2472,
+            15641
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 8,
+          "passed": true,
+          "near_tie": null,
+          "text": " Paris, and the capital of Germany is"
+        },
+        {
+          "prompt": "Q: The largest planet in our solar system is",
+          "reference_tokens": [
+            63260,
+            11,
+            430,
+            259,
+            3988,
+            299,
+            220,
+            16
+          ],
+          "target_tokens": [
+            63260,
+            11,
+            430,
+            259,
+            3988,
+            299,
+            220,
+            16
+          ],
+          "reference_top5": [
+            30,
+            198,
+            5586,
+            37285,
+            63260
+          ],
+          "target_top5": [
+            30,
+            198,
+            5586,
+            37285,
+            63260
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 8,
+          "passed": true,
+          "near_tie": null,
+          "text": " Jupiter, with a mass of 1"
+        }
+      ],
+      "passed": true
+    },
+    "operator_outcomes": [],
+    "acceptance": {
+      "model_reference": true,
+      "scope": "model_service"
+    },
+    "candidate_id": 0,
+    "patch_sha256": null
+  },
+  "reason": null,
+  "stop_reason": null,
+  "target_handoff": {
+    "node": "native",
+    "attempt": 1
+  }
+}

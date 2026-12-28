@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "run_id": "inference-port-20261225-013605-70a6eab920c1",
+  "status": "verified_replay",
+  "provenance": "prebuilt_overlay",
+  "agent_qualified": false,
+  "source_commit": null,
+  "target": "MetaXC500",
+  "patch_sha256": "0d0a0460b6b18ded92ef3ce82932ed23789a9395c1c62031195cefa084e56855",
+  "overlay_sha256": "0d0a0460b6b18ded92ef3ce82932ed23789a9395c1c62031195cefa084e56855",
+  "overlay_files": {
+    "sitecustomize.py": "d78566237a325520f9e60287bb24c85dd55f6b117785be653cd0e8db112676ee",
+    "hy41_register.py": "37cd8b0d520df0aec08aa02610432f27bd82346a5fda50a61e6bb4602d356a3d",
+    "hy41_runtime.py": "c43af54e3b3a2e811a07555ef766b1a8dd7fe35c05074a4833c23d7f0249bccc",
+    "hy41_vllm.py": "b773aaad53335ea00a8a908e2105b026b98f8869680d0382f347cf1aae1e4f7f"
+  },
+  "reference_source": "cpu-fp32-greedy-chat-template",
+  "acceptance": {
+    "model_reference": true,
+    "scope": "model_service"
+  },
+  "review": null,
+  "verification": {
+    "status": "qualified",
+    "stage": "complete",
+    "checks": {
+      "service_health": true,
+      "service_ready": true,
+      "service_models": true,
+      "http_completion": true,
+      "http_sse": true,
+      "reference_agreement": true
+    },
+    "placement": {
+      "scope": "single_host",
+      "hostname": "localhost",
+      "mode": "target",
+      "job_id": "f5d7a86b4c59097ba2ed2281",
+      "ssh_host": "<ssh-host>",
+      "device_backend": "metax",
+      "physical_cards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+      "container_runtime": "runc",
+      "container_cpu_fallback": false,
+      "container_security_policy": {
+        "no_new_privileges": true,
+        "privileged": false
+      },
+      "inputs_sha256": "1ca77d11251f60da68f37e181aa8f3a6a5c66a5ba932a5ce8de2c299beb068d3",
+      "executor_sha256": "866f2acb6ee5eeb6320fdb350269d76a177430bbc6576feec2daf31be2ec1bfa",
+      "environment_sha256": "d8c31fef21d7d89e91e26f790fb0944358303a3815ed790cb6c9874b39e49f96",
+      "receipt_sha256": "c426ad019cd97440494fe70eb45d1be707296c5791c615892bc2fa5c2cb69628"
+    },
+    "runtime": {
+      "device": "cuda:0",
+      "device_type": "cuda",
+      "torch": "2.10.0+metax3.9.0.8",
+      "python": "3.12.11",
+      "transformers": "5.28.0.dev0",
+      "device_name": "MetaX C500"
+    },
+    "target_probe": {
+      "passed": true,
+      "runtime": {
+        "device": "cuda:0",
+        "device_type": "cuda",
+        "torch": "2.10.0+metax3.9.0.8",
+        "python": "3.12.11",
+        "transformers": "5.28.0.dev0",
+        "device_name": "MetaX C500"
+      },
+      "checks": {
+        "device_matmul": true,
+        "framework_importable": true
+      },
+      "framework": {
+        "module": "vllm",
+        "version": "0.30.0"
+      },
+      "adapter": {
+        "framework": "vllm",
+        "device_backend": "metax",
+        "device_backends": [
+          "cpu",
+          "cuda",
+          "npu",
+          "ascend",
+          "maca",
+          "metax",
+          "kunlun",
+          "cambricon",
+          "ppu",
+          "biren",
+          "iluvatar"
+        ],
+        "service": true,
+        "sse": true,
+        "device_logits": false
+      },
+      "placement": {
+        "scope": "single_host",
+        "hostname": "localhost",
+        "mode": "probe",
+        "job_id": "f8cb3a5348c80382542ae539",
+        "ssh_host": "<ssh-host>",
+        "device_backend": "metax",
+        "physical_cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "image_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+        "container_runtime": "runc",
+        "container_cpu_fallback": false,
+        "container_security_policy": {
+          "no_new_privileges": true,
+          "privileged": false
+        },
+        "inputs_sha256": "03f24b566977e27c5267d1757aaca77ab1659b7c0211686e98c181dec2a2eeb3",
+        "executor_sha256": "866f2acb6ee5eeb6320fdb350269d76a177430bbc6576feec2daf31be2ec1bfa",
+        "environment_sha256": "aeeda9aa7eb86b8cb0131a1a6de97f621717876fc91a5644abacdc9ba5b764a6",
+        "receipt_sha256": "bcd94081820f14c68349556538cdf739af099bafaad8e3e4fe0825deefa9e3cd"
+      },
+      "mode": "probe",
+      "stage": "complete"
+    },
+    "comparison": {
+      "rows": [
+        {
+          "prompt": "What is the capital of France? Reply with only the city name.",
+          "reference_tokens": [
+            65431,
+            120025
+          ],
+          "target_tokens": [
+            65431
+          ],
+          "reference_top5": [
+            802,
+            15641,
+            25978,
+            37522,
+            65431
+          ],
+          "target_top5": [
+            802,
+            15641,
+            25978,
+            37522,
+            65431
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 1,
+          "passed": true,
+          "near_tie": null,
+          "text": "Paris"
+        },
+        {
+          "prompt": "What is the largest planet in our solar system? Reply with only the planet name.",
+          "reference_tokens": [
+            41,
+            43453,
+            120025
+          ],
+          "target_tokens": [
+            41,
+            43453
+          ],
+          "reference_top5": [
+            41,
+            73,
+            802,
+            34972,
+            63260
+          ],
+          "target_top5": [
+            41,
+            73,
+            802,
+            34972,
+            63260
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 2,
+          "passed": true,
+          "near_tie": null,
+          "text": "Jupiter"
+        }
+      ],
+      "passed": true
+    },
+    "operator_outcomes": [],
+    "acceptance": {
+      "model_reference": true,
+      "scope": "model_service"
+    },
+    "candidate_id": 1,
+    "overlay_sha256": "0d0a0460b6b18ded92ef3ce82932ed23789a9395c1c62031195cefa084e56855"
+  },
+  "reason": null,
+  "stop_reason": null,
+  "target_handoff": {
+    "node": "verify",
+    "attempt": 1
+  }
+}

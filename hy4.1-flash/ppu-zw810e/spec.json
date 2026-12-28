@@ -1,0 +1,73 @@
+{
+  "adapter": "vllm",
+  "framework": "vllm",
+  "device_backend": "ppu",
+  "schema_version": 2,
+  "chip": "PPU-ZW810E",
+  "precision": "bf16",
+  "model": "tencent/Hy4.1-flash",
+  "model_files": [
+    "config.json",
+    "model.safetensors.index.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "chat_template.jinja",
+    "processor_config.json",
+    "generation_config.json"
+  ],
+  "acceptance": {
+    "model_reference": true
+  },
+  "service": {
+    "port": 24960,
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "tensor_parallel_size": 8,
+    "served_model_name": "hy41-flash",
+    "reference_tokens": 8,
+    "require_archive_parity": true,
+    "ready_timeout": 3600,
+    "request_timeout": 1800,
+    "extra_args": [
+      "--max-num-batched-tokens",
+      "512",
+      "--gpu-memory-utilization",
+      "0.90",
+      "--no-enable-prefix-caching"
+    ],
+    "environment": {
+      "RAYON_NUM_THREADS": "1",
+      "VLLM_USE_FLASHINFER_SAMPLER": "0"
+    },
+    "request_cases": [
+      {
+        "prompt": "Q: The capital of France is",
+        "stream": false
+      },
+      {
+        "prompt": "Q: The largest planet in our solar system is",
+        "stream": true
+      }
+    ]
+  },
+  "references": [
+    "Hy4.1-flash open-weights model card: https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash",
+    "transformers HYV4Flash support PR #50903: https://github.com/huggingface/transformers/pull/50903",
+    "vLLM OpenAI-compatible server: https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html"
+  ],
+  "device_cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "torch_runtime": {
+    "device": "cuda:0",
+    "required_imports": [],
+    "optional_imports": []
+  }
+}

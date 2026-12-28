@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "run_id": "inference-port-20261224-133036-30a88d6b2a13",
+  "status": "qualified",
+  "provenance": "installed_stack",
+  "agent_qualified": false,
+  "source_commit": null,
+  "target": "MetaXC500",
+  "patch_sha256": null,
+  "overlay_sha256": null,
+  "overlay_files": null,
+  "reference_source": "cpu-fp32-greedy",
+  "acceptance": {
+    "model_reference": true,
+    "scope": "model_generation"
+  },
+  "review": null,
+  "verification": {
+    "status": "qualified",
+    "stage": "complete",
+    "checks": {
+      "model_device_and_dtype": true,
+      "reference_agreement": true,
+      "autoregressive_generation": true
+    },
+    "placement": {
+      "scope": "single_host",
+      "hostname": "localhost",
+      "mode": "target",
+      "job_id": "83379bfd1e6b225a90beda65",
+      "ssh_host": "<ssh-host>",
+      "device_backend": "metax",
+      "physical_cards": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "image_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+      "container_runtime": "runc",
+      "container_cpu_fallback": false,
+      "container_security_policy": {
+        "no_new_privileges": true,
+        "privileged": false
+      },
+      "inputs_sha256": "f041e9de89d28cd63a3b4f5add77ae2e58f0d097cbee576a9a6d84e2462cb4b7",
+      "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+      "environment_sha256": "af7b0b93fa32312ce41d44062bca52e61cbb4fe0845cd7312196a7b9137ff52e",
+      "receipt_sha256": "c98032397b1216685557a1de2cd111709cbdc331da366adc4901de8900a41c5b"
+    },
+    "runtime": {
+      "device": "cuda:0",
+      "device_type": "cuda",
+      "torch": "2.10.0+metax3.9.0.8",
+      "python": "3.12.11",
+      "transformers": "5.28.0.dev0",
+      "device_name": "MetaX C500"
+    },
+    "target_probe": {
+      "passed": true,
+      "runtime": {
+        "device": "cuda:0",
+        "device_type": "cuda",
+        "torch": "2.10.0+metax3.9.0.8",
+        "python": "3.12.11",
+        "transformers": "5.28.0.dev0",
+        "device_name": "MetaX C500"
+      },
+      "checks": {
+        "device_matmul": true,
+        "model_on_device": true
+      },
+      "adapter": {
+        "framework": "pytorch",
+        "device_backend": "metax",
+        "device_backends": [
+          "cpu",
+          "cuda",
+          "gpu",
+          "npu",
+          "ascend",
+          "maca",
+          "metax",
+          "mlu",
+          "cambricon",
+          "ppu",
+          "iluvatar"
+        ],
+        "service": false,
+        "sse": false,
+        "device_logits": true
+      },
+      "placement": {
+        "scope": "single_host",
+        "hostname": "localhost",
+        "mode": "probe",
+        "job_id": "4b7b9093b2016643cd141036",
+        "ssh_host": "<ssh-host>",
+        "device_backend": "metax",
+        "physical_cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "image_id": "sha256:faaad75b9a6d286279fb96b1075a397dae79fbd00738f1561beb071963a98bca",
+        "container_runtime": "runc",
+        "container_cpu_fallback": false,
+        "container_security_policy": {
+          "no_new_privileges": true,
+          "privileged": false
+        },
+        "inputs_sha256": "76450472ef1fc19fb4e686e0c5b184907402078f3683b75536c26650bc8ac0e3",
+        "executor_sha256": "ded79f5fb7a20d04d471fc094c503fb0eb9d263365c773a515fedc82fbf99038",
+        "environment_sha256": "a6d596a636c4d9259a4a52901476f18897a669aaa014b12f93a126e453e4bcf1",
+        "receipt_sha256": "7d618c427ef6061a6e358421393869a92df8309462bf41d1e0da7dc9568f0f21"
+      },
+      "mode": "probe",
+      "stage": "complete"
+    },
+    "comparison": {
+      "rows": [
+        {
+          "prompt": "The capital of France is",
+          "reference_tokens": [
+            5586,
+            23990,
+            198
+          ],
+          "target_tokens": [
+            5586,
+            23990,
+            198
+          ],
+          "reference_top5": [
+            220,
+            5586,
+            15641,
+            30558,
+            37285
+          ],
+          "target_top5": [
+            220,
+            5586,
+            15641,
+            30558,
+            37285
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 3,
+          "passed": true,
+          "near_tie": null,
+          "text": " ___.\n",
+          "compared_tokens": 3,
+          "first_mismatch": null
+        },
+        {
+          "prompt": "The largest planet in our solar system is",
+          "reference_tokens": [
+            220,
+            2390,
+            54969
+          ],
+          "target_tokens": [
+            220,
+            2390,
+            54969
+          ],
+          "reference_top5": [
+            220,
+            5586,
+            30443,
+            31966,
+            37285
+          ],
+          "target_top5": [
+            220,
+            5586,
+            30443,
+            31966,
+            37285
+          ],
+          "top5_overlap": 5,
+          "common_prefix": 3,
+          "passed": true,
+          "near_tie": null,
+          "text": " __________.",
+          "compared_tokens": 3,
+          "first_mismatch": null
+        }
+      ],
+      "passed": true
+    },
+    "operator_outcomes": [],
+    "acceptance": {
+      "model_reference": true,
+      "scope": "model_generation"
+    },
+    "candidate_id": 0,
+    "patch_sha256": null
+  },
+  "reason": null,
+  "stop_reason": null,
+  "target_handoff": {
+    "node": "native",
+    "attempt": 1
+  }
+}

@@ -1,0 +1,48 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  103.7MB
+Step 1/7 : ARG BASE_IMAGE=quay.nju.edu.cn/ascend/vllm-ascend:v0.35.0rc1
+Step 2/7 : FROM ${BASE_IMAGE}
+ ---> fe8a930ba58a
+Step 3/7 : ENV USE_HUB_KERNELS=NO
+ ---> Running in ff6745bfe9f1
+ ---> Removed intermediate container ff6745bfe9f1
+ ---> fc44a478dd72
+Step 4/7 : ENV HF_HUB_OFFLINE=1
+ ---> Running in 24a8d4870dc0
+ ---> Removed intermediate container 24a8d4870dc0
+ ---> 733a945960c4
+Step 5/7 : ENV TRANSFORMERS_OFFLINE=1
+ ---> Running in f47ddb963ed3
+ ---> Removed intermediate container f47ddb963ed3
+ ---> f821c6e557e2
+Step 6/7 : COPY transformers-aac86b4686cb8d29465a21ff9fb40c3c08b82098 /opt/tuner-transformers
+ ---> 6b0f4bc711b4
+Step 7/7 : RUN /usr/local/python3.12.13/bin/pip install --no-deps --no-build-isolation --force-reinstall /opt/tuner-transformers     && /usr/local/python3.12.13/bin/python -c "import transformers; print(transformers.__version__); assert transformers.__version__ == '5.28.0.dev0', transformers.__version__"
+ ---> Running in d8abb3e25f9e
+Processing /opt/tuner-transformers
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: transformers
+  Building wheel for transformers (pyproject.toml): started
+  Building wheel for transformers (pyproject.toml): finished with status 'done'
+  Created wheel for transformers: filename=transformers-5.28.0.dev0-py3-none-any.whl size=15736754 sha256=e0526b80a30eabb353843c4a13f7246bbf2a5ccda1b0a67c689c08678c48ea55
+  Stored in directory: /tmp/pip-ephem-wheel-cache-lmnp76j_/wheels/24/e3/b6/b7597ac1e08351f5ff87ca3dec72d825bfbb4d6e88ae537dae
+Successfully built transformers
+Installing collected packages: transformers
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.19.0
+    Uninstalling transformers-5.19.0:
+      Successfully uninstalled transformers-5.19.0
+Successfully installed transformers-5.28.0.dev0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0m5.28.0.dev0
+ ---> Removed intermediate container d8abb3e25f9e
+ ---> caa460cedd0a
+Successfully built caa460cedd0a
+Successfully tagged tuner/hy41-flash-ascend:v0.35rc1-tfpr50903
